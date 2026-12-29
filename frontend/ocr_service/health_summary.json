@@ -1,0 +1,24 @@
+{
+    "total_parameters": 14,
+    "low_parameters": [
+        "Hemoglobin (Hb)",
+        "Hematocrit (HCT)"
+    ],
+    "high_parameters": [],
+    "normal_parameters": [
+        "Total WBC Count",
+        "RBC Count",
+        "MCV",
+        "Platelet Count",
+        "Fasting Blood Sugar",
+        "Urea",
+        "Creatinine",
+        "Uric Acid",
+        "Total Cholesterol",
+        "Triglycerides",
+        "HDL Cholesterol",
+        "LDL Cholesterol"
+    ],
+    "unknown_parameters": [],
+    "overall_summary": "Some extracted values fall outside the reference ranges captured from the report. Please review them with a qualified clinician."
+}

@@ -1,0 +1,133 @@
+{
+    "report_id": "892ee54e-418c-4e7d-bc5d-cb910bd3c22b",
+    "report_name": "sample_report.png",
+    "upload_date": "14-11-2026 18:30:14",
+    "analysis": {
+        "extracted_text": "123 Health Street\nHEALTHCARE\nNew Delhi\n110001\nDIAGNOSTIC LAB\nMEDICAL LABORATORY REPORT\n+91 98765 43210\nQuality\nAccuracy\nTrust\ninfo@healthcarelab.com\nPatient Name\nRahul Sharma\nSample ID\nS123456789\nPatient ID\nP123456\nReport Date\n01/09/2026\nAge\nGender\n28 Y\nMale\nSample Collected\n31/08/2026 08.30 AM\nRef: By Doctor\nDr: Priya Verma\nReport Time\n01/09/2026 11.45 AM\nHAEMATOLOGY\nTest Name\nResult\nUnit\nReference Range\nHemoglobin (Hb)\n12.5\ngldL\n13.0 - 17.0\nTotal WBC Count\n7,200\nluL\n4,000\n11,000\nRBC Count\n4.65\nmillionluL\n4.50\n5.90\nHematocrit (HCT)\n38.6\n%\n40\n50\nMCV\n83.0\n80 - 96\nPlatelet Count\n2,50,000\n/ul\n1,50,000\n4,50,000\nBIOCHEMISTRY\nTest Name\nResult\nUnit\nReference Range\nFasting Blood Sugar\n95\nmgldL\n70 - 100\nUrea\n28\nmgldL\n15 - 40\nCreatinine\n0.9\nmgldL\n0.6\n1.2\nUric Acid\n5.2\nmgldL\n3.5 - 7.2\nTotal Cholesterol\n180\nmgldL\n200\nTriglycerides\n130\nmgldL\n150\nHDL Cholesterol\n45\nmgldL\n40\n60\nLDL Cholesterol\n110\nmgldL\n130\nRemarks:\nResults are to be correlated clinically:\nNote: This is an electronically generated report:\nDr: Anil Kumar\nEnd of Report\nMD (Pathology)\nReg: No. 12345\n{ahllu sS",
+        "cleaned_text": "123 Health Street\nHEALTHCARE\nNew Delhi\n110001\nDIAGNOSTIC LAB\nMEDICAL LABORATORY REPORT\n+91 98765 43210\nQuality\nAccuracy\nTrust\ninfo@healthcarelab.com\nPatient Name\nRahul Sharma\nSample ID\nS123456789\nPatient ID\nP123456\nReport Date\n01/09/2026\nAge\nGender\n28 Y\nMale\nSample Collected\n31/08/2026 08.30 AM\nRef: By Doctor\nDr: Priya Verma\nReport Time\n01/09/2026 11.45 AM\nHAEMATOLOGY\nTest Name\nResult\nUnit\nReference Range\nHemoglobin (Hb)\n12.5\ng/dL\n13.0 - 17.0\nTotal WBC Count\n7,200\n/uL\n4,000\n11,000\nRBC Count\n4.65\nmillion/uL\n4.50\n5.90\nHematocrit (HCT)\n38.6\n%\n40\n50\nMCV\n83.0\n80 - 96\nPlatelet Count\n2,50,000\n/ul\n1,50,000\n4,50,000\nBIOCHEMISTRY\nTest Name\nResult\nUnit\nReference Range\nFasting Blood Sugar\n95\nmg/dL\n70 - 100\nUrea\n28\nmg/dL\n15 - 40\nCreatinine\n0.9\nmg/dL\n0.6\n1.2\nUric Acid\n5.2\nmg/dL\n3.5 - 7.2\nTotal Cholesterol\n180\nmg/dL\n200\nTriglycerides\n130\nmg/dL\n150\nHDL Cholesterol\n45\nmg/dL\n40\n60\nLDL Cholesterol\n110\nmg/dL\n130\nRemarks:\nResults are to be correlated clinically:\nNote: This is an electronically generated report:\nDr: Anil Kumar\nEnd of Report\nMD (Pathology)\nReg: No. 12345\n{ahllu sS",
+        "parameters": [
+            {
+                "parameter": "Hemoglobin (Hb)",
+                "value": "12.5",
+                "unit": "g/dL",
+                "reference_range": "13.0 - 17.0",
+                "status": "LOW"
+            },
+            {
+                "parameter": "Total WBC Count",
+                "value": "7,200",
+                "unit": "/uL",
+                "reference_range": "4,000 - 11,000",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "RBC Count",
+                "value": "4.65",
+                "unit": "million/uL",
+                "reference_range": "4.50 - 5.90",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Hematocrit (HCT)",
+                "value": "38.6",
+                "unit": "%",
+                "reference_range": "40 - 50",
+                "status": "LOW"
+            },
+            {
+                "parameter": "MCV",
+                "value": "83.0",
+                "unit": "",
+                "reference_range": "80 - 96",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Platelet Count",
+                "value": "2,50,000",
+                "unit": "",
+                "reference_range": "1,50,000 - 4,50,000",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Fasting Blood Sugar",
+                "value": "95",
+                "unit": "mg/dL",
+                "reference_range": "70 - 100",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Urea",
+                "value": "28",
+                "unit": "mg/dL",
+                "reference_range": "15 - 40",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Creatinine",
+                "value": "0.9",
+                "unit": "mg/dL",
+                "reference_range": "0.6 - 1.2",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Uric Acid",
+                "value": "5.2",
+                "unit": "mg/dL",
+                "reference_range": "3.5 - 7.2",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Total Cholesterol",
+                "value": "180",
+                "unit": "mg/dL",
+                "reference_range": "< 200",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "Triglycerides",
+                "value": "130",
+                "unit": "mg/dL",
+                "reference_range": "< 150",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "HDL Cholesterol",
+                "value": "45",
+                "unit": "mg/dL",
+                "reference_range": "40 - 60",
+                "status": "NORMAL"
+            },
+            {
+                "parameter": "LDL Cholesterol",
+                "value": "110",
+                "unit": "mg/dL",
+                "reference_range": "< 130",
+                "status": "NORMAL"
+            }
+        ],
+        "summary": {
+            "total_parameters": 14,
+            "low_parameters": [
+                "Hemoglobin (Hb)",
+                "Hematocrit (HCT)"
+            ],
+            "high_parameters": [],
+            "normal_parameters": [
+                "Total WBC Count",
+                "RBC Count",
+                "MCV",
+                "Platelet Count",
+                "Fasting Blood Sugar",
+                "Urea",
+                "Creatinine",
+                "Uric Acid",
+                "Total Cholesterol",
+                "Triglycerides",
+                "HDL Cholesterol",
+                "LDL Cholesterol"
+            ],
+            "unknown_parameters": [],
+            "overall_summary": "Some extracted values fall outside the reference ranges captured from the report. Please review them with a qualified clinician."
+        }
+    }
+}

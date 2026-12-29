@@ -1,0 +1,100 @@
+[
+    {
+        "parameter": "Hemoglobin (Hb)",
+        "value": "12.5",
+        "unit": "g/dL",
+        "reference_range": "13.0 - 17.0",
+        "status": "LOW"
+    },
+    {
+        "parameter": "Total WBC Count",
+        "value": "7,200",
+        "unit": "/uL",
+        "reference_range": "4,000 - 11,000",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "RBC Count",
+        "value": "4.65",
+        "unit": "million/uL",
+        "reference_range": "4.50 - 5.90",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Hematocrit (HCT)",
+        "value": "38.6",
+        "unit": "%",
+        "reference_range": "40 - 50",
+        "status": "LOW"
+    },
+    {
+        "parameter": "MCV",
+        "value": "83.0",
+        "unit": "",
+        "reference_range": "80 - 96",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Platelet Count",
+        "value": "2,50,000",
+        "unit": "",
+        "reference_range": "1,50,000 - 4,50,000",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Fasting Blood Sugar",
+        "value": "95",
+        "unit": "mg/dL",
+        "reference_range": "70 - 100",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Urea",
+        "value": "28",
+        "unit": "mg/dL",
+        "reference_range": "15 - 40",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Creatinine",
+        "value": "0.9",
+        "unit": "mg/dL",
+        "reference_range": "0.6 - 1.2",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Uric Acid",
+        "value": "5.2",
+        "unit": "mg/dL",
+        "reference_range": "3.5 - 7.2",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Total Cholesterol",
+        "value": "180",
+        "unit": "mg/dL",
+        "reference_range": "< 200",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "Triglycerides",
+        "value": "130",
+        "unit": "mg/dL",
+        "reference_range": "< 150",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "HDL Cholesterol",
+        "value": "45",
+        "unit": "mg/dL",
+        "reference_range": "40 - 60",
+        "status": "NORMAL"
+    },
+    {
+        "parameter": "LDL Cholesterol",
+        "value": "110",
+        "unit": "mg/dL",
+        "reference_range": "< 130",
+        "status": "NORMAL"
+    }
+]
