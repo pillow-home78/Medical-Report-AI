@@ -193,3 +193,5 @@ yarn-debug.log*
 .vscode/
 .DS_Store
 Thumbs.db
+# Project virtual environment
+.venv-ai/

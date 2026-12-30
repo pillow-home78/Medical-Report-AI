@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import sys
 
 import easyocr
 import numpy as np
@@ -30,6 +31,21 @@ st.set_page_config(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OCR_DIR = os.path.join(BASE_DIR, "ocr_service")
 
+AI_SERVICE_DIR = os.path.join(
+    os.path.dirname(BASE_DIR),
+    "ai-service"
+)
+
+sys.path.insert(0, AI_SERVICE_DIR)
+
+from rag.connect_memory_with_llm import (
+    initialize_chatbot,
+    ask_question
+)
+
+@st.cache_resource
+def load_chatbot():
+    return initialize_chatbot()
 
 # ==========================================
 # 2. LOAD OCR READER
@@ -873,7 +889,7 @@ if report_result:
     )
 
     # recommendation 
-        # ==========================================
+    # ==========================================
     # SMART HEALTH INSIGHTS
     # ==========================================
 
@@ -908,7 +924,8 @@ if report_result:
         "These insights are for educational purposes only. "
         "They are not a medical diagnosis or treatment advice. "
         "Please consult a qualified healthcare professional."
-    )            # recommendation upto here 
+    )           
+    # recommendation upto here 
 
 
 
@@ -969,7 +986,7 @@ if report_result:
         mime="application/json"
     )
 
-       # ==========================================
+    # ==========================================
     # PDF REPORT DOWNLOAD
     # ==========================================
 
@@ -986,6 +1003,103 @@ if report_result:
         mime="application/pdf",
         key="download_pdf_report"
     )
+    # ==========================================
+    # AI MEDICAL REPORT CHATBOT
+    # ==========================================
+
+    st.divider()
+    st.subheader("🤖 AI Medical Report Assistant")
+
+    st.write(
+        "Ask questions about your uploaded medical report."
+    )
+
+    # Map frontend parameter names to chatbot parameter names
+    parameter_mapping = {
+        "Hemoglobin (Hb)": "Hemoglobin",
+        "Total WBC Count": "WBC",
+        "Platelet Count": "Platelets",
+        "Fasting Blood Sugar": "Glucose",
+        "Creatinine": "Creatinine",
+        "Total Cholesterol": "Total_Cholesterol",
+        "HDL Cholesterol": "HDL",
+        "LDL Cholesterol": "LDL",
+
+        "RBC Count": "RBC",
+        "Hematocrit (HCT)": "HCT",
+        "MCV": "MCV",
+        "Urea": "Urea",
+        "Uric Acid": "Uric_Acid",
+        "Triglycerides": "Triglycerides"
+    }
+
+    chatbot_parameters = {}
+
+    for item in report_result["parameters"]:
+
+        original_name = item.get("parameter", "")
+        chatbot_name = parameter_mapping.get(original_name)
+
+        if chatbot_name:
+            chatbot_parameters[chatbot_name] = {
+                "value": item.get("value"),
+                "unit": item.get("unit"),
+                "reference_range": item.get("reference_range"),
+                "status": item.get("status")
+            }
+
+    analysis_results = {
+        "parameters": chatbot_parameters
+    }
+
+    # Chat history
+    if "medical_chat_history" not in st.session_state:
+        st.session_state["medical_chat_history"] = []
+
+    for message in st.session_state["medical_chat_history"]:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+    question = st.chat_input(
+        "Ask anything about your medical report..."
+    )
+
+    if question:
+
+        st.session_state["medical_chat_history"].append({
+            "role": "user",
+            "content": question
+        })
+
+        with st.chat_message("user"):
+            st.markdown(question)
+
+        try:
+            with st.spinner("AI is analyzing your question..."):
+
+                llm, db = load_chatbot()
+
+                response = ask_question(
+                    question=question,
+                    llm=llm,
+                    db=db,
+                    report_data=report_result,
+                    analysis_results=analysis_results
+                )
+
+                answer = response.get("answer", "No answer generated.")
+
+            st.session_state["medical_chat_history"].append({
+                "role": "assistant",
+                "content": answer
+            })
+
+            with st.chat_message("assistant"):
+                st.markdown(answer)
+
+        except Exception as error:
+            st.error("Chatbot could not process your question.")
+            st.code(str(error))
 
 
 # ==========================================

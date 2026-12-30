@@ -144,6 +144,26 @@ PARAMETER_ALIASES = {
     "Calcium": [
         "calcium", "calcium level"
     ],
+    "RBC": [
+        "rbc", "red blood cells", "red blood cell count",
+        "rbc count"
+    ],
+    "HCT": [
+        "hct", "hematocrit", "haematocrit"
+    ],
+    "MCV": [
+        "mcv", "mean corpuscular volume"
+    ],
+    "Urea": [
+        "urea", "blood urea", "serum urea"
+    ],
+    "Uric_Acid": [
+        "uric acid", "serum uric acid"
+    ],
+    "Triglycerides": [
+        "triglycerides", "triglyceride", "tg"
+    ],
+        
 }
 
 
@@ -212,6 +232,12 @@ TEST_NAMES = {
     "AST": "AST liver enzyme test",
     "Bilirubin": "Bilirubin test",
     "Calcium": "Calcium test",
+    "RBC": "Red blood cell count",
+    "HCT": "Hematocrit test",
+    "MCV": "Mean corpuscular volume test",
+    "Urea": "Blood urea test",
+    "Uric_Acid": "Uric acid test",
+    "Triglycerides": "Triglycerides test",
 }
 
 
@@ -392,6 +418,72 @@ TEST_PURPOSES = {
             "total calcium ka direct estimate nahi milta."
         )
     },
+    "RBC": {
+        "english": (
+            "Measures the number of red blood cells in the blood. "
+            "Red blood cells carry oxygen throughout the body."
+        ),
+        "hinglish": (
+            "Ye test blood mein Red Blood Cells ki quantity measure "
+            "karta hai. RBC body ke different parts tak oxygen "
+            "pahunchane mein help karte hain."
+        )
+    },
+
+    "HCT": {
+        "english": (
+            "Measures the percentage of blood volume occupied "
+            "by red blood cells."
+        ),
+        "hinglish": (
+            "Ye test batata hai ki blood ke total volume ka kitna "
+            "percentage Red Blood Cells occupy karte hain."
+        )
+    },
+
+    "MCV": {
+        "english": (
+            "Measures the average size or volume of red blood cells."
+        ),
+        "hinglish": (
+            "Ye test Red Blood Cells ka average size ya volume "
+            "measure karta hai."
+        )
+    },
+
+    "Urea": {
+        "english": (
+            "Measures urea in the blood, a waste product formed "
+            "when the body breaks down protein."
+        ),
+        "hinglish": (
+            "Ye test blood mein Urea measure karta hai. Urea protein "
+            "breakdown ke process mein banne wala waste product hai."
+        )
+    },
+
+    "Uric_Acid": {
+        "english": (
+            "Measures uric acid in the blood, a substance produced "
+            "when the body breaks down purines."
+        ),
+        "hinglish": (
+            "Ye test blood mein Uric Acid measure karta hai. "
+            "Purines breakdown hone par Uric Acid produce hota hai."
+        )
+    },
+
+    "Triglycerides": {
+        "english": (
+            "Measures triglycerides, a type of fat present in "
+            "the blood that the body uses for energy."
+        ),
+        "hinglish": (
+            "Ye test blood mein Triglycerides measure karta hai. "
+            "Triglycerides ek type ka fat hai jise body energy "
+            "ke liye use karti hai."
+        )
+    },
 }
 
 
@@ -413,6 +505,20 @@ REPORT_SUMMARY_PHRASES = (
     "explain all results",
     "report summary",
     "complete report",
+    "how many parameters are normal",
+    "how many parameters are high",
+    "how many parameters are low",
+    "how many tests are normal",
+    "how many tests are high",
+    "how many tests are low",
+    "which parameters are normal",
+    "which parameters are high",
+    "which parameters are low",
+    "show my report results",
+    "what is my overall report status",
+    "count normal parameters",
+    "count high parameters",
+    "count low parameters",
 )
 
 
@@ -745,55 +851,62 @@ def generate_health_insights(
     llm,
     language="english"
 ):
-    report_range = (
-        details.get("reference_range") or "Not provided"
+    report_range = details.get("reference_range") or "Not provided"
+    status = details.get("status", "UNDETERMINED")
+    patient_value = display_value(details)
+
+    test_context = (
+        details.get("test_type")
+        or details.get("test_condition")
+        or details.get("test_context")
+        or "Not provided"
     )
 
-    status = details.get("status", "UNDETERMINED")
-
+    # Patient's report information
     if language == "hinglish":
         result_part = (
             "### Aapka Result\n"
-            f"- **{parameter}:** {display_value(details)}\n"
+            f"- **{parameter}:** {patient_value}\n"
             f"- **Report Status:** {status}\n"
             f"- **Report Reference Range:** {report_range}"
         )
     else:
         result_part = (
             "### Your Result\n"
-            f"- **{parameter}:** {display_value(details)}\n"
+            f"- **{parameter}:** {patient_value}\n"
             f"- **Report Status:** {status}\n"
             f"- **Reference Range on Your Report:** {report_range}"
         )
 
+    # If no medical documents are retrieved
     if not documents:
         if language == "hinglish":
-            fallback = (
-                "\n\n### General Reference\n"
-                "Local medical knowledge database se is test ke "
-                "liye sufficient information nahi mili.\n\n"
+            generated = (
+                "### General Reference\n"
+                "Is test ke baare mein sufficient medical "
+                "information database mein nahi mili.\n\n"
                 "### What It Means\n"
-                "Applicable laboratory range, unit aur test "
-                "conditions ke bina reliable comparison nahi "
-                "kiya ja sakta.\n\n"
+                "Aapki report mein result available hai, lekin "
+                "reference range aur test context ke bina "
+                "reliable interpretation possible nahi hai.\n\n"
                 "### General Suggestions\n"
-                "Is result ko qualified healthcare professional "
-                "ke saath discuss karein."
+                "Apne result ko healthcare professional ke "
+                "saath discuss karein."
             )
         else:
-            fallback = (
-                "\n\n### General Reference\n"
-                "The local knowledge database did not return "
-                "enough relevant information for this test.\n\n"
+            generated = (
+                "### General Reference\n"
+                "The medical knowledge database did not provide "
+                "enough information about this test.\n\n"
                 "### What It Means\n"
-                "A reliable comparison cannot be made without "
-                "an applicable laboratory range, unit and "
-                "relevant test context.\n\n"
+                "Your report contains a result, but a reliable "
+                "interpretation requires the applicable reference "
+                "range and test context.\n\n"
                 "### General Suggestions\n"
-                "Discuss the result with a qualified healthcare professional."
+                "Discuss your result with a healthcare professional."
             )
 
-        return result_part + fallback + get_disclaimer(language)
+        return result_part + "\n\n" + generated + get_disclaimer(language)
 
     if language == "hinglish":
         section_rules = """
@@ -802,8 +915,9 @@ Write ONLY these three sections:
 ### What It Means
 ### General Suggestions
 
-Use simple Roman Hinglish. Never use Devanagari.
-Explain the test in everyday language.
+Use simple Roman Hinglish.
+Never use Devanagari script.
+Keep the explanation beginner-friendly.
 """
     else:
         section_rules = """
@@ -813,41 +927,82 @@ Write ONLY these three sections:
 ### General Suggestions
 
 Use simple English.
+Keep the explanation beginner-friendly.
 """
 
     prompt = ChatPromptTemplate.from_template("""
-You are a cautious medical-report education assistant.
+You are a cautious medical report education assistant.
 
 {language_instructions}
 
-Use ONLY the medical document excerpts below for medical facts.
+IMPORTANT PATIENT REPORT DATA:
+Parameter: {parameter}
+Patient's measured result: {patient_value}
+Report status: {status}
+Reference range on report: {report_range}
+Test type or timing: {test_context}
 
-Rules:
-- Do not diagnose or prescribe.
-- Do not invent reference ranges, thresholds, units or facts.
-- Do not compare the patient's number with a range unless
-  the excerpts explicitly state a matching range and the
-  units and test conditions are compatible.
-- Do not assume fasting, random or post-meal status for glucose.
-- Do not repeat or alter the patient's value; it is displayed separately.
-- If evidence is insufficient, clearly say so.
-- Suggestions must be general lifestyle education, not treatment.
+The patient result above is authoritative information taken
+directly from the report.
+
+STRICT RULES:
+1. Never say that the patient's actual number is missing
+   when a measured result is provided above.
+
+2. Never change, invent, or misquote the patient's result.
+
+3. The result is already displayed separately. Do not repeat
+   it unnecessarily in your explanation.
+
+4. Explain what the parameter measures using the documents.
+
+5. Do not diagnose or prescribe medicines.
+
+6. NEVER use general adult reference ranges to classify
+   the patient's individual result.
+
+7. Only classify a patient's result as HIGH or LOW if the
+   patient's own report provides a suitable reference range.
+
+8. If the report reference range is missing, maintain the
+   UNDETERMINED status. Clearly explain that the result
+   cannot be reliably classified from the available report.
+
+9. Do not assume the patient's age, sex, pregnancy status,
+   medical history or other personal details.
+
+10. For glucose, do not assume fasting, random or post-meal
+    testing if the test type is not provided.
+
+11. Never recommend iron supplements, medicines or specific
+    treatments. Explain that a healthcare professional can
+    investigate possible causes if needed.
+
+12. Suggestions must be limited to general health education.
+
+13. Use only the medical document excerpts for medical facts.
 
 {section_rules}
-
-Keep the answer concise.
 
 DOCUMENT EXCERPTS:
 {context}
 
 USER QUESTION:
 {question}
+
+Now answer the user's question using the report information
+and the medical document excerpts.
 """)
 
     try:
         response = (prompt | llm).invoke({
             "context": format_documents(documents),
             "question": question,
+            "parameter": parameter,
+            "patient_value": patient_value,
+            "status": status,
+            "report_range": report_range,
+            "test_context": test_context,
             "language_instructions": get_language_instructions(language),
             "section_rules": section_rules
         })
@@ -863,22 +1018,60 @@ USER QUESTION:
         if language == "hinglish":
             generated = (
                 "### General Reference\n"
-                "Retrieved information ka summary generate nahi ho saka.\n\n"
+                "Medical information ka summary generate nahi ho saka.\n\n"
                 "### What It Means\n"
-                "Is result ko available information ke basis par "
-                "automatically interpret nahi kiya ja sakta.\n\n"
+                "Available information ke basis par result "
+                "ki reliable interpretation possible nahi hai.\n\n"
                 "### General Suggestions\n"
-                "Qualified healthcare professional se discuss karein."
+                "Healthcare professional se discuss karein."
             )
         else:
             generated = (
                 "### General Reference\n"
-                "The retrieved information could not be summarized.\n\n"
+                "The medical information could not be summarized.\n\n"
                 "### What It Means\n"
-                "An automated interpretation is not available.\n\n"
+                "A reliable interpretation cannot be generated "
+                "from the available information.\n\n"
                 "### General Suggestions\n"
-                "Please discuss the result with a clinician."
+                "Please discuss the result with a healthcare professional."
             )
+
+        # Safety check for undetermined report results
+    if status == "UNDETERMINED" or report_range == "Not provided":
+
+        # Keep only the general medical explanation generated by AI
+        generated = generated.split("### What It Means")[0].strip()
+        generated = generated.split("### General Reference")[0].strip()
+        generated = generated.split("### General Suggestions")[0].strip()
+
+        if language == "hinglish":
+            generated += (
+                "\n\n### What It Means\n"
+                "Aapki report mein test result available hai, lekin "
+                "lab ki reference range provide nahi ki gayi hai. "
+                "Isliye is result ko reliably normal ya abnormal "
+                "classify nahi kiya ja sakta.\n\n"
+                "### General Suggestions\n"
+                "Apni complete report healthcare professional ko "
+                "dikhayein. Woh aapki age, medical history aur "
+                "other test results ko consider karke interpretation "
+                "kar sakte hain. Bina medical evaluation ke "
+                "supplements ya medicines start na karein."
+            )
+        else:
+            generated += (
+                "\n\n### What It Means\n"
+                "Your report contains a measured result, but the "
+                "laboratory reference range has not been provided. "
+                "Therefore, this result cannot be reliably classified "
+                "as normal or abnormal using the available information.\n\n"
+                "### General Suggestions\n"
+                "Discuss your complete report with a healthcare "
+                "professional. They can consider your age, medical "
+                "history and other test results when interpreting it. "
+                "Do not start supplements or medicines without "
+                "appropriate medical advice."
+            )        
 
     return (
         result_part
