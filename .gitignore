@@ -195,3 +195,19 @@ yarn-debug.log*
 Thumbs.db
 # Project virtual environment
 .venv-ai/
+
+# Medical report generated data
+frontend/ocr_service/cleaned_text.txt
+frontend/ocr_service/extracted_text.txt
+frontend/report_history/
+
+# Local backup files
+*_local_backup.py
+
+# Medical report generated data
+frontend/ocr_service/cleaned_text.txt
+frontend/ocr_service/extracted_text.txt
+frontend/report_history/
+
+# Local backup files
+*_local_backup.py

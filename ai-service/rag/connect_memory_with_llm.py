@@ -6,6 +6,7 @@ from pathlib import Path
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_ollama import ChatOllama
+from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 
 
@@ -552,7 +553,24 @@ def is_report_summary_question(question):
 # LOAD LOCAL OLLAMA MODEL
 # ============================================================
 
+
+
 def load_llm():
+    groq_api_key = os.getenv("GROQ_API_KEY")
+
+    if groq_api_key:
+        print("Loading Groq cloud model...")
+
+        llm = ChatGroq(
+            model="openai/gpt-oss-120b",
+            temperature=0.1,
+            max_tokens=600,
+            api_key=groq_api_key
+        )
+
+        print("Groq model loaded successfully.")
+        return llm
+
     print("Loading local Ollama model...")
 
     llm = ChatOllama(
@@ -563,7 +581,6 @@ def load_llm():
 
     print("Ollama loaded successfully.")
     return llm
-
 
 # ============================================================
 # LOAD FAISS DATABASE
